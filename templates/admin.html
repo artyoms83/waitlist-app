@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoneForge — Admin</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            background: #0a0a0a;
+            color: #e8e8e8;
+            font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100%;
+        }
+        body {
+            padding: 3rem 2rem;
+            background: radial-gradient(ellipse at top, #151515 0%, #0a0a0a 60%);
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .brand {
+            font-size: 0.75rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #f5f5f5;
+            margin-bottom: 0.5rem;
+        }
+        .count {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 2.5rem;
+        }
+        .count strong {
+            color: #f5f5f5;
+            font-weight: 600;
+        }
+        .table-wrap {
+            border: 1px solid #1f1f1f;
+            border-radius: 2px;
+            overflow: hidden;
+            background: #0d0d0d;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        thead {
+            background: #121212;
+            border-bottom: 1px solid #1f1f1f;
+        }
+        th {
+            text-align: left;
+            padding: 0.9rem 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            color: #888;
+        }
+        td {
+            padding: 0.9rem 1.25rem;
+            border-top: 1px solid #161616;
+            color: #d0d0d0;
+        }
+        tbody tr:hover {
+            background: #111;
+        }
+        .empty {
+            padding: 3rem;
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+        }
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #444;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="brand">BoneForge / Admin</div>
+        <h1>Waitlist</h1>
+        <div class="count">Total signups: <strong>{{ count }}</strong></div>
+
+        <div class="table-wrap">
+            {% if rows %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>{{ row.email }}</td>
+                        <td>{{ row.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty">No signups yet.</div>
+            {% endif %}
+        </div>
+
+        <div class="footer">— boneforge.dev —</div>
+    </div>
+</body>
+</html>
