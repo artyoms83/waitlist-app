@@ -1,7 +1,7 @@
 import os
 from flask import Flask, render_template, request, abort
 from dotenv import load_dotenv
-from supabase import create_client, Client
+from supabase import create_client
 import resend
 
 load_dotenv()
@@ -13,7 +13,7 @@ APP_PASSWORD = os.getenv("APP_PASSWORD")
 
 resend.api_key = RESEND_API_KEY
 
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 app = Flask(__name__)
 
